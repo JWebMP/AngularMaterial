@@ -46,8 +46,8 @@ import java.util.Set;
         pluginSubtitle = ""
 )
 @Log
-@TsDependency(value = "@angular/material", version = "^19.1.4")
-@TsDependency(value = "@angular/animations", version = "^19.0.1")
+@TsDependency(value = "@angular/material", version = "^22.0.0")
+@TsDependency(value = "@angular/animations", version = "^22.0.0")
 @NgStyleSheet(value = "@angular/material/prebuilt-themes/azure-blue.css")
 //@NgBootImportReference(value = "BrowserAnimationsModule", reference = "@angular/platform-browser/animations")
 //@NgBootModuleImport("BrowserAnimationsModule")
