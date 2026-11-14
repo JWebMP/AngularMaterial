@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import static com.guicedee.client.implementations.ObjectBinderKeys.JSONObjectWriter;
+import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.JSONObjectWriter;
 
 @NgImportReference(value = "MatTableModule", reference = "@angular/material/table")
 @NgImportReference(value = "MatTable", reference = "@angular/material/table")
