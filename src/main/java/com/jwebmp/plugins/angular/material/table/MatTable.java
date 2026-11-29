@@ -26,13 +26,12 @@ import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.
 @NgImportReference(value = "MatSort", reference = "@angular/material/sort")
 @NgImportReference(value = "MatPaginator", reference = "@angular/material/paginator")
 @NgBootModuleImport("MatPaginator")
-//@NgImportReference(value = "MatPaginatorModule", reference = "@angular/material/paginator")
+// @NgImportReference(value = "MatPaginatorModule", reference = "@angular/material/paginator")
 @NgImportReference(value = "MatSortModule", reference = "@angular/material/sort")
 @NgImportReference(value = "MatTableDataSource", reference = "@angular/material/table")
 @NgImportReference(value = "ViewChild", reference = "@angular/core")
 @Getter
 @Accessors(chain = true)
-
 @NgMethod("""
         public applyFilter(event: Event) {
             const filterValue = (event.target as HTMLInputElement).value;
@@ -45,12 +44,10 @@ import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.
         		if (this.dataSource)
         			this.dataSource.filter = value.trim().toLowerCase();
         	}""")
-
 @NgInput("paginator")
 @NgImportModule("MatTableModule")
 @NgImportModule("MatSortModule")
-public class MatTable<J extends MatTable<J>> extends Table<J> implements INgComponent<J>
-{
+public class MatTable<J extends MatTable<J>> extends Table<J> implements INgComponent<J> {
     private String dataSource;
     private List<MatTableColumn> columns = new ArrayList<>();
     private List<String> columnOrder = new ArrayList<>();
@@ -62,126 +59,101 @@ public class MatTable<J extends MatTable<J>> extends Table<J> implements INgComp
     private boolean sortEnabled;
     private boolean paginateEnabled;
 
-    public MatTable()
-    {
+    public MatTable() {
         addAttribute("mat-table", "");
     }
 
     @SuppressWarnings("unchecked")
-    public J setDataSource(String dataSource)
-    {
+    public J setDataSource(String dataSource) {
         this.dataSource = dataSource;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setColumns(List<MatTableColumn> columns)
-    {
+    public J setColumns(List<MatTableColumn> columns) {
         this.columns = columns;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setColumnOrder(List<String> columnOrder)
-    {
+    public J setColumnOrder(List<String> columnOrder) {
         this.columnOrder = columnOrder;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setHeaderRow(MatTableHeaderRow headerRow)
-    {
+    public J setHeaderRow(MatTableHeaderRow headerRow) {
         this.headerRow = headerRow;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setTableRow(MatTableRow tableRow)
-    {
+    public J setTableRow(MatTableRow tableRow) {
         this.tableRow = tableRow;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setPaginator(MatTablePaginator paginator)
-    {
+    public J setPaginator(MatTablePaginator paginator) {
         this.paginator = paginator;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSortEnabled(boolean sortEnabled)
-    {
+    public J setSortEnabled(boolean sortEnabled) {
         this.sortEnabled = sortEnabled;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setPaginateEnabled(boolean paginateEnabled)
-    {
+    public J setPaginateEnabled(boolean paginateEnabled) {
         this.paginateEnabled = paginateEnabled;
         return (J) this;
     }
 
     @Override
-    public List<String> fields()
-    {
+    public List<String> fields() {
         List<String> fields = INgComponent.super.fields();
-        if (columnOrder != null && !columnOrder.isEmpty())
-        {
+        if (columnOrder != null && !columnOrder.isEmpty()) {
             String rendered = null;
-            if (IGuiceContext.getContext()
-                    .isBuildingInjector())
-            {
-                try
-                {
-                    rendered = new ObjectMapper().writeValueAsString(columnOrder)
-                            .replace("\r\n", "\n");
-                }
-                catch (JacksonException e)
-                {
+            if (IGuiceContext.getContext().isBuildingInjector()) {
+                try {
+                    rendered =
+                            new ObjectMapper().writeValueAsString(columnOrder).replace("\r\n", "\n");
+                } catch (JacksonException e) {
                     throw new RuntimeException(e);
                 }
-            }
-            else
-            {
+            } else {
                 ObjectWriter writer = IGuiceContext.get(JSONObjectWriter);
-                try
-                {
+                try {
                     rendered = writer.writeValueAsString(columnOrder);
-                }
-                catch (JacksonException e)
-                {
+                } catch (JacksonException e) {
                     throw new RuntimeException(e);
                 }
             }
             fields.add("displayedColumns: string[] = " + rendered + ";");
         }
 
-        if (this.dataSource != null)
-        {
+        if (this.dataSource != null) {
             fields.add(" dataSource?: MatTableDataSource<any>;");
             fields.add(" @ViewChild(MatSort) sort?: MatSort;");
-            //fields.add(" @ViewChild(MatPaginator) paginator?: MatPaginator;");
+            // fields.add(" @ViewChild(MatPaginator) paginator?: MatPaginator;");
         }
 
         return fields;
     }
 
     @Override
-    public List<String> constructorBody()
-    {
+    public List<String> constructorBody() {
         List<String> strings = INgComponent.super.constructorBody();
         strings.add("this.dataSource = new MatTableDataSource(this." + dataSource + ");");
-        if (sortEnabled)
-        {
+        if (sortEnabled) {
             strings.add("""
                     if (this.dataSource && this.sort)
                                     this.dataSource.sort = this.sort!;""");
         }
 
-        if (paginateEnabled)
-        {
+        if (paginateEnabled) {
             strings.add("""
                     if (this.dataSource && this.paginator())
                                     this.dataSource.paginator = this.paginator();""");
@@ -190,31 +162,24 @@ public class MatTable<J extends MatTable<J>> extends Table<J> implements INgComp
     }
 
     @Override
-    protected void init()
-    {
+    protected void init() {
         addAttribute("*ngIf", "dataSource");
-        if (this.dataSource != null)
-        {
+        if (this.dataSource != null) {
             addAttribute("[dataSource]", "dataSource");
         }
-        if (columns != null && !columns.isEmpty())
-        {
-            for (MatTableColumn column : columns)
-            {
+        if (columns != null && !columns.isEmpty()) {
+            for (MatTableColumn column : columns) {
                 add(column);
-                if (column.isSort())
-                {
+                if (column.isSort()) {
                     sortEnabled = true;
                     addAttribute("matSort", "");
                 }
             }
         }
-        if (headerRow != null)
-        {
+        if (headerRow != null) {
             add(headerRow);
         }
-        if (tableRow != null)
-        {
+        if (tableRow != null) {
             add(tableRow);
         }
         super.init();
@@ -227,11 +192,9 @@ public class MatTable<J extends MatTable<J>> extends Table<J> implements INgComp
      * @return this
      */
     @SuppressWarnings("unchecked")
-    public J addColumn(MatTableColumn column)
-    {
+    public J addColumn(MatTableColumn column) {
         columns.add(column);
         columnOrder.add(column.getColumnDef());
         return (J) this;
     }
-
 }

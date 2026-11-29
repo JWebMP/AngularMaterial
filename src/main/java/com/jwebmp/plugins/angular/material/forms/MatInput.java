@@ -11,13 +11,10 @@ import java.util.Set;
 
 @NgImportReference(value = "MatInputModule", reference = "@angular/material/input")
 @NgImportModule("MatInputModule")
-public class MatInput<J extends MatInput<J>> extends Input<InputAttributes, J> implements INgComponent<J>,
-        MatFormFieldChildren,
-        MatInputType
-{
+public class MatInput<J extends MatInput<J>> extends Input<InputAttributes, J>
+        implements INgComponent<J>, MatFormFieldChildren, MatInputType {
 
-    public MatInput()
-    {
+    public MatInput() {
         addAttribute("matInput", "");
     }
 }

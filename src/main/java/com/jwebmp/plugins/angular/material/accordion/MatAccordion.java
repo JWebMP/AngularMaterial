@@ -22,45 +22,37 @@ import java.util.Set;
 @NgImportReference(value = "MatExpansionModule", reference = "@angular/material/expansion")
 @NgImportModule("MatAccordion")
 @NgImportModule("MatExpansionModule")
-public class MatAccordion extends Div<MatAccordionChildren, NoAttributes, GlobalFeatures, GlobalEvents, MatAccordion> implements
-        INgComponent<MatAccordion>
-{
+public class MatAccordion extends Div<MatAccordionChildren, NoAttributes, GlobalFeatures, GlobalEvents, MatAccordion>
+        implements INgComponent<MatAccordion> {
     private MatAccordionTogglePosition togglePosition;
     private MatAccordionDisplayMode displayMode;
 
     private Boolean multi;
     private Boolean hideToggle;
 
-    public MatAccordion()
-    {
+    public MatAccordion() {
         setTag("mat-accordion");
     }
 
     @Override
-    protected void init()
-    {
-        if (togglePosition != null)
-        {
+    protected void init() {
+        if (togglePosition != null) {
             addAttribute("togglePosition", togglePosition + "");
         }
-        if (displayMode != null)
-        {
+        if (displayMode != null) {
             addAttribute("displayMode", displayMode + "");
         }
-        if (hideToggle != null)
-        {
+        if (hideToggle != null) {
             addAttribute("hideToggle", hideToggle + "");
         }
-        if (multi != null)
-        {
+        if (multi != null) {
             addAttribute("multi", multi + "");
         }
         super.init();
     }
-    
+
     @Override
-    public Boolean standaloneOverride()
-    {
+    public Boolean standaloneOverride() {
         return true;
     }
 }

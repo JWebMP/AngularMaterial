@@ -10,25 +10,21 @@ import lombok.experimental.Accessors;
 @Getter
 @NgImportReference(value = "MatIconModule", reference = "@angular/material/icon")
 @NgImportModule("MatIconModule")
-public class MatIcon<J extends MatIcon<J>> extends DivSimple<J> implements INgComponent<J>
-{
+public class MatIcon<J extends MatIcon<J>> extends DivSimple<J> implements INgComponent<J> {
     private String icon;
 
-    public MatIcon()
-    {
+    public MatIcon() {
         setTag("mat-icon");
     }
 
     @SuppressWarnings("unchecked")
-    public J setIcon(String icon)
-    {
+    public J setIcon(String icon) {
         this.icon = icon;
         return (J) this;
     }
 
     @Override
-    protected void init()
-    {
+    protected void init() {
         setText(icon);
         super.init();
     }

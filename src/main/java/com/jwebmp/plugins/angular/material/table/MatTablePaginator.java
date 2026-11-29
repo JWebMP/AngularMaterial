@@ -16,48 +16,39 @@ import java.util.Set;
 @Getter
 @NgImportReference(value = "MatPaginator", reference = "@angular/material/paginator")
 @NgImportModule("MatPaginator")
-public class MatTablePaginator<J extends MatTablePaginator<J>> extends DivSimple<J> implements TableChildren,
-        INgComponent<J>
-{
+public class MatTablePaginator<J extends MatTablePaginator<J>> extends DivSimple<J>
+        implements TableChildren, INgComponent<J> {
     private List<Integer> pageSizeOptions;
     private Boolean showFirstLastButtons;
 
-    public MatTablePaginator()
-    {
+    public MatTablePaginator() {
         setTag("mat-paginator");
     }
 
     @SuppressWarnings("unchecked")
-    public J setPageSizeOptions(List<Integer> pageSizeOptions)
-    {
+    public J setPageSizeOptions(List<Integer> pageSizeOptions) {
         this.pageSizeOptions = pageSizeOptions;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setShowFirstLastButtons(Boolean showFirstLastButtons)
-    {
+    public J setShowFirstLastButtons(Boolean showFirstLastButtons) {
         this.showFirstLastButtons = showFirstLastButtons;
         return (J) this;
     }
 
     @Override
-    protected void init()
-    {
-        if (pageSizeOptions != null)
-        {
-            try
-            {
-                addAttribute("[pageSizeOptions]", IJsonRepresentation.getObjectMapper()
-                        .writeValueAsString(pageSizeOptions));
-            }
-            catch (JacksonException e)
-            {
+    protected void init() {
+        if (pageSizeOptions != null) {
+            try {
+                addAttribute(
+                        "[pageSizeOptions]",
+                        IJsonRepresentation.getObjectMapper().writeValueAsString(pageSizeOptions));
+            } catch (JacksonException e) {
                 throw new RuntimeException(e);
             }
         }
-        if (showFirstLastButtons != null)
-        {
+        if (showFirstLastButtons != null) {
             addAttribute("showFirstLastButtons", "");
         }
         super.init();

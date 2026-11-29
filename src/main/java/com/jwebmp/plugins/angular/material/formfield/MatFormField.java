@@ -25,9 +25,8 @@ import java.util.Set;
 @NgImportModule("MatLabel")
 @NgImportModule("MatInput")
 @NgImportModule("FormsModule")
-public class MatFormField<J extends MatFormField<J>> extends Div<MatFormFieldChildren, NoAttributes, GlobalFeatures, GlobalEvents, J> implements
-        INgComponent<J>
-{
+public class MatFormField<J extends MatFormField<J>>
+        extends Div<MatFormFieldChildren, NoAttributes, GlobalFeatures, GlobalEvents, J> implements INgComponent<J> {
     private boolean outline;
 
     private MatLabel label;
@@ -36,99 +35,80 @@ public class MatFormField<J extends MatFormField<J>> extends Div<MatFormFieldChi
 
     private List<MatFormFieldChildren> suffixes = new ArrayList<>();
 
-    public MatFormField()
-    {
+    public MatFormField() {
         setTag("mat-form-field");
     }
 
     @Override
-    protected void init()
-    {
-        if (label != null)
-        {
+    protected void init() {
+        if (label != null) {
             add(label);
         }
-        if (input != null)
-        {
+        if (input != null) {
             add(input);
         }
-        if (suffixes != null && !suffixes.isEmpty())
-        {
-            for (MatFormFieldChildren suffix : suffixes)
-            {
+        if (suffixes != null && !suffixes.isEmpty()) {
+            for (MatFormFieldChildren suffix : suffixes) {
                 IComponentHierarchyBase<?, ?> suffixs = (IComponentHierarchyBase<?, ?>) suffix;
-                suffixs.asAttributeBase()
-                        .addAttribute("matSuffix", "");
+                suffixs.asAttributeBase().addAttribute("matSuffix", "");
                 add(suffix);
             }
         }
-        if (hint != null)
-        {
+        if (hint != null) {
             add(hint);
         }
-        if (outline)
-        {
+        if (outline) {
             addAttribute("appearance", "outline");
-        }
-        else
-        {
+        } else {
             addAttribute("appearance", "fill");
         }
         super.init();
     }
 
     @SuppressWarnings("unchecked")
-    public J addSuffix(MatFormFieldChildren component)
-    {
+    public J addSuffix(MatFormFieldChildren component) {
         suffixes.add(component);
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setLabel(String label)
-    {
+    public J setLabel(String label) {
         this.label = new MatLabel(label);
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setLabel(MatLabel label)
-    {
+    public J setLabel(MatLabel label) {
         this.label = label;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setHint(String hint)
-    {
+    public J setHint(String hint) {
         this.hint = new MatHint().setText(hint);
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setHint(MatHint hint)
-    {
+    public J setHint(MatHint hint) {
         this.hint = hint;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setOutline(boolean outline)
-    {
+    public J setOutline(boolean outline) {
         this.outline = outline;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setInput(MatInputType input)
-    {
+    public J setInput(MatInputType input) {
         this.input = input;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuffixes(List<MatFormFieldChildren> suffixes)
-    {
+    public J setSuffixes(List<MatFormFieldChildren> suffixes) {
         this.suffixes = suffixes;
         return (J) this;
     }

@@ -6,10 +6,8 @@ import com.jwebmp.core.base.html.DivSimple;
 
 @NgImportReference(value = "MatDialogContent", reference = "@angular/material/dialog")
 @NgImportModule("MatDialogContent")
-public class MatDialogContent extends DivSimple<MatDialogContent>
-{
-    public MatDialogContent()
-    {
+public class MatDialogContent extends DivSimple<MatDialogContent> {
+    public MatDialogContent() {
         addAttribute("mat-dialog-content", "");
     }
 }

@@ -1,13 +1,11 @@
 package com.jwebmp.plugins.angular.material.checkbox;
 
-public enum MatCheckboxLabelPosition
-{
+public enum MatCheckboxLabelPosition {
     Before,
     After;
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return name().toLowerCase();
     }
 }

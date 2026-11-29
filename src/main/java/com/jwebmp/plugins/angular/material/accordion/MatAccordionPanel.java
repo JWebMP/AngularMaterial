@@ -18,10 +18,9 @@ import java.util.Set;
 @Setter
 @NgImportReference(value = "MatExpansionModule", reference = "@angular/material/expansion")
 @NgImportModule("MatExpansionModule")
-public class MatAccordionPanel extends Div<MatAccordionPanelChildren, NoAttributes, GlobalFeatures, GlobalEvents, MatAccordionPanel> implements
-        INgComponent<MatAccordionPanel>,
-        MatAccordionChildren
-{
+public class MatAccordionPanel
+        extends Div<MatAccordionPanelChildren, NoAttributes, GlobalFeatures, GlobalEvents, MatAccordionPanel>
+        implements INgComponent<MatAccordionPanel>, MatAccordionChildren {
     private MatAccordionExpansionState expansionState;
 
     private Boolean disabled;
@@ -29,32 +28,25 @@ public class MatAccordionPanel extends Div<MatAccordionPanelChildren, NoAttribut
     private Boolean hideToggle;
     private MatAccordionTogglePosition togglePosition;
 
-    public MatAccordionPanel()
-    {
+    public MatAccordionPanel() {
         setTag("mat-expansion-panel");
     }
 
     @Override
-    protected void init()
-    {
-        if (disabled != null)
-        {
+    protected void init() {
+        if (disabled != null) {
             addAttribute("disabled", "");
         }
-        if (expanded != null)
-        {
+        if (expanded != null) {
             addAttribute("expanded", "");
         }
-        if (hideToggle != null)
-        {
+        if (hideToggle != null) {
             addAttribute("hideToggle", "");
         }
-        if (togglePosition != null)
-        {
+        if (togglePosition != null) {
             addAttribute("togglePosition", togglePosition.toString());
         }
 
         super.init();
     }
-
 }

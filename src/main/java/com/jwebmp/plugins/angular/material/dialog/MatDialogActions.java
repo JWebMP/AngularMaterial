@@ -9,10 +9,8 @@ import java.util.Set;
 
 @NgImportReference(value = "MatDialogActions", reference = "@angular/material/dialog")
 @NgImportModule("MatDialogActions")
-public class MatDialogActions extends DivSimple<MatDialogActions> implements INgComponent<MatDialogActions>
-{
-    public MatDialogActions()
-    {
+public class MatDialogActions extends DivSimple<MatDialogActions> implements INgComponent<MatDialogActions> {
+    public MatDialogActions() {
         addAttribute("mat-dialog-actions", "");
     }
 }

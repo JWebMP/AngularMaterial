@@ -1,6 +1,5 @@
 package com.jwebmp.plugins.angular.material;
 
-
 import com.jwebmp.core.Page;
 import com.jwebmp.core.base.angular.client.annotations.angularconfig.NgStyleSheet;
 import com.jwebmp.core.base.angular.client.annotations.typescript.TsDependency;
@@ -22,10 +21,9 @@ import java.util.Set;
  * @author GedMarc
  * @since 21 Feb 2017
  */
-@SuppressWarnings({"WeakerAccess",
-        "UnusedReturnValue",
-        "unused"})
-@PluginInformation(pluginName = "Angular Material",
+@SuppressWarnings({"WeakerAccess", "UnusedReturnValue", "unused"})
+@PluginInformation(
+        pluginName = "Angular Material",
         pluginDescription = "Angular Material Web Components",
         pluginUniqueName = "angular",
         pluginVersion = "18.0.6",
@@ -43,17 +41,14 @@ import java.util.Set;
         pluginGroupId = "com.jwebmp.plugins.angular.material",
         pluginArtifactId = "angular-material",
         pluginModuleName = "com.jwebmp.core.angular.angular",
-        pluginSubtitle = ""
-)
+        pluginSubtitle = "")
 @Log
 @TsDependency(value = "@angular/material", version = "^22.0.0")
 @TsDependency(value = "@angular/animations", version = "^22.0.0")
 @NgStyleSheet(value = "@angular/material/prebuilt-themes/azure-blue.css")
-//@NgBootImportReference(value = "BrowserAnimationsModule", reference = "@angular/platform-browser/animations")
-//@NgBootModuleImport("BrowserAnimationsModule")
-public class AngularMaterialPageConfigurator
-        implements IPageConfigurator<AngularMaterialPageConfigurator>
-{
+// @NgBootImportReference(value = "BrowserAnimationsModule", reference = "@angular/platform-browser/animations")
+// @NgBootModuleImport("BrowserAnimationsModule")
+public class AngularMaterialPageConfigurator implements IPageConfigurator<AngularMaterialPageConfigurator> {
     /**
      * If this configurator is enabled
      */
@@ -69,9 +64,8 @@ public class AngularMaterialPageConfigurator
     /**
      * Configures the angular page
      */
-    public AngularMaterialPageConfigurator()
-    {
-        //No config required
+    public AngularMaterialPageConfigurator() {
+        // No config required
     }
 
     /**
@@ -81,8 +75,7 @@ public class AngularMaterialPageConfigurator
      *
      * @return the enabled (type boolean) of this AngularAnimatedChangePageConfigurator object.
      */
-    public static boolean isEnabled()
-    {
+    public static boolean isEnabled() {
         return AngularMaterialPageConfigurator.enabled;
     }
 
@@ -93,8 +86,7 @@ public class AngularMaterialPageConfigurator
      *
      * @param mustEnable the enabled of this AngularAnimatedChangePageConfigurator object.
      */
-    public static void setEnabled(boolean mustEnable)
-    {
+    public static void setEnabled(boolean mustEnable) {
         AngularMaterialPageConfigurator.enabled = mustEnable;
     }
 
@@ -103,8 +95,7 @@ public class AngularMaterialPageConfigurator
      *
      * @return If it is required to render
      */
-    public static boolean isRequired()
-    {
+    public static boolean isRequired() {
         return AngularMaterialPageConfigurator.required;
     }
 
@@ -113,34 +104,33 @@ public class AngularMaterialPageConfigurator
      *
      * @param required If it is required to render
      */
-    public static void setRequired(boolean required)
-    {
+    public static void setRequired(boolean required) {
         AngularMaterialPageConfigurator.required = required;
     }
 
     @NotNull
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
-        ((Page) page).getHead()
-                .add(new Link<>("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap").setTag("link")
+    public IPage<?> configure(IPage<?> page) {
+        ((Page) page)
+                .getHead()
+                .add(new Link<>("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap")
+                        .setTag("link")
                         .addAttribute("rel", "stylesheet"));
-        ((Page) page).getHead()
-                .add(new Link<>("https://fonts.googleapis.com/icon?family=Material+Icons").setTag("link")
+        ((Page) page)
+                .getHead()
+                .add(new Link<>("https://fonts.googleapis.com/icon?family=Material+Icons")
+                        .setTag("link")
                         .addAttribute("rel", "stylesheet"));
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return AngularMaterialPageConfigurator.enabled;
     }
 
     @Override
-    public Integer sortOrder()
-    {
+    public Integer sortOrder() {
         return Integer.MAX_VALUE - 100;
     }
-
 }

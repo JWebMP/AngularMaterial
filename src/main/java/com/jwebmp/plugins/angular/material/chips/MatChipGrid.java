@@ -22,34 +22,26 @@ import java.util.Set;
 @Setter
 @NgImportModule("MatChipGrid")
 @NgImportModule("MatChipInput")
-public class MatChipGrid extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents<?>, MatChipGrid> implements
-        INgComponent<MatChipGrid>,
-        MatFormFieldChildren
-{
+public class MatChipGrid extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents<?>, MatChipGrid>
+        implements INgComponent<MatChipGrid>, MatFormFieldChildren {
     private String variableName;
 
     private MatChipRow rowTemplate = new MatChipRow();
 
-    public MatChipGrid()
-    {
+    public MatChipGrid() {
         setTag("mat-chip-grid");
         addAttribute("#matChipGrid", "");
         setName("matChipGrid");
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             NgFor ngFor = new NgFor();
             add(ngFor);
-            if (!Strings.isNullOrEmpty(variableName))
-            {
+            if (!Strings.isNullOrEmpty(variableName)) {
                 ngFor.setVariableName(variableName);
-            }
-            else
-            {
+            } else {
                 ngFor.setVariableName("element");
             }
             ngFor.setTrackBy("$index");

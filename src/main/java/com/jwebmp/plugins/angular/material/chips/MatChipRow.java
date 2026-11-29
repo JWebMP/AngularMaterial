@@ -13,12 +13,9 @@ import java.util.Set;
 
 @NgImportReference(value = "MatChipsModule", reference = "@angular/material/chips")
 @NgImportModule("MatChipsModule")
-public class MatChipRow extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents<?>, MatChipRow> implements
-        INgComponent<MatChipRow>,
-        MatChipsChildren
-{
-    public MatChipRow()
-    {
+public class MatChipRow extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents<?>, MatChipRow>
+        implements INgComponent<MatChipRow>, MatChipsChildren {
+    public MatChipRow() {
         setTag("mat-chip-row");
     }
 }

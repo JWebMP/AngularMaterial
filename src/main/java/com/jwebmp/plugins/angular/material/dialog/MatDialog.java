@@ -20,102 +20,79 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
 
 @Getter
 @Setter
-
 @NgConstructorParameter("public dialogRef: MatDialogRef<any>")
 @NgConstructorParameter("@Inject(MAT_DIALOG_DATA) public data: any")
-
 @NgConstructorParameter(value = "public dialog:MatDialog", onParent = true)
-
 @NgImportReference(value = "Inject", reference = "@angular/core")
-
 @NgImportReference(value = "MatDialog", reference = "@angular/material/dialog")
 @NgImportReference(value = "MatDialog", reference = "@angular/material/dialog", onParent = true)
-
 @NgImportReference(value = "MatDialogModule", reference = "@angular/material/dialog")
 @NgImportReference(value = "MatDialogRef", reference = "@angular/material/dialog")
 @NgImportReference(value = "MAT_DIALOG_DATA", reference = "@angular/material/dialog")
-
-
 @NgMethod("""
             closeDialog(returnedData : any)
                 {
                     this.dialogRef.close(returnedData);
                 }
         """)
-
 @NgImportReference(value = "MatDialogTitle", reference = "@angular/material/dialog")
 @NgImportReference(value = "MatDialogContent", reference = "@angular/material/dialog")
 @NgImportModule("MatDialogModule")
 @NgImportModule("MatDialogTitle")
-public class MatDialog<J extends MatDialog<J>> extends DivSimple<J> implements INgComponent<J>
-{
+public class MatDialog<J extends MatDialog<J>> extends DivSimple<J> implements INgComponent<J> {
     private H1<?> title;
     private MatDialogHeader header;
     private MatDialogContent content;
     private MatDialogActions footer;
 
     @Override
-    protected void init()
-    {
-        if (title != null)
-        {
+    protected void init() {
+        if (title != null) {
             title.addAttribute("mat-dialog-title", "");
             add(title);
         }
-        if (header != null)
-        {
+        if (header != null) {
             add(header);
         }
-        if (content != null)
-        {
+        if (content != null) {
             add(content);
         }
-        if (footer != null)
-        {
+        if (footer != null) {
             add(footer);
         }
         super.init();
     }
 
-    public MatDialogHeader getHeader()
-    {
-        if (header == null)
-        {
+    public MatDialogHeader getHeader() {
+        if (header == null) {
             header = new MatDialogHeader();
         }
         return header;
     }
 
-    public MatDialogContent getContent()
-    {
-        if (content == null)
-        {
+    public MatDialogContent getContent() {
+        if (content == null) {
             content = new MatDialogContent();
         }
         return content;
     }
 
-    public MatDialogActions getFooter()
-    {
-        if (footer == null)
-        {
+    public MatDialogActions getFooter() {
+        if (footer == null) {
             footer = new MatDialogActions();
         }
         return footer;
     }
 
-    public H1<?> getTitle()
-    {
-        if (title == null)
-        {
+    public H1<?> getTitle() {
+        if (title == null) {
             title = new H1<>();
         }
         return title;
     }
 
     @Override
-    public Boolean standaloneOverride()
-    {
+    public Boolean standaloneOverride() {
         return true;
     }
 
@@ -132,26 +109,39 @@ public class MatDialog<J extends MatDialog<J>> extends DivSimple<J> implements I
                   }
             """;
 
-    public String renderOpenMethod(IComponentHierarchyBase<?, ?> component, String width, String height, String dataBinding, String performWithResult)
-    {
+    public String renderOpenMethod(
+            IComponentHierarchyBase<?, ?> component,
+            String width,
+            String height,
+            String dataBinding,
+            String performWithResult) {
 
         String format = null;
-        if (Strings.isNullOrEmpty(assignResultString))
-        {
-            format = String.format(openMethodString, getTsFilename(getClass()), width, height, Strings.isNullOrEmpty(dataBinding) ? "{}" : dataBinding, "");
+        if (Strings.isNullOrEmpty(assignResultString)) {
+            format = String.format(
+                    openMethodString,
+                    getTsFilename(getClass()),
+                    width,
+                    height,
+                    Strings.isNullOrEmpty(dataBinding) ? "{}" : dataBinding,
+                    "");
             component.addConfiguration(AnnotationUtils.getNgMethod(format, false, true));
-        }
-        else
-        {
+        } else {
             String assign = String.format(assignResultString, performWithResult);
-            format = String.format(openMethodString, getTsFilename(getClass()), width, height, Strings.isNullOrEmpty(dataBinding) ? "{}" : dataBinding, assign);
-
+            format = String.format(
+                    openMethodString,
+                    getTsFilename(getClass()),
+                    width,
+                    height,
+                    Strings.isNullOrEmpty(dataBinding) ? "{}" : dataBinding,
+                    assign);
         }
-        if (component != null)
-        {
-            component.addConfiguration(AnnotationUtils.getNgImportReference("MatDialogModule", "@angular/material/dialog"));
+        if (component != null) {
+            component.addConfiguration(
+                    AnnotationUtils.getNgImportReference("MatDialogModule", "@angular/material/dialog"));
             component.addConfiguration(AnnotationUtils.getNgImportModule("MatDialogModule"));
-            component.addConfiguration(AnnotationUtils.getNgConstructorParameter("public dialog:MatDialog", false, true, true));
+            component.addConfiguration(
+                    AnnotationUtils.getNgConstructorParameter("public dialog:MatDialog", false, true, true));
             component.addConfiguration(AnnotationUtils.getNgMethod(format, false, true));
         }
         return format;

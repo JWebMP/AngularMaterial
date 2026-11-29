@@ -14,42 +14,33 @@ import java.util.Set;
 @Getter
 @Setter
 @Accessors(chain = true)
-
 @NgImportReference(value = "MatProgressBarModule", reference = "@angular/material/progress-bar")
 @NgImportModule("MatProgressBarModule")
-public class MatProgressBar extends DivSimple<MatProgressBar> implements INgComponent<MatProgressBar>
-{
+public class MatProgressBar extends DivSimple<MatProgressBar> implements INgComponent<MatProgressBar> {
     private String bufferValue;
     private String value;
     private String color;
     private String mode;
 
-    public MatProgressBar()
-    {
+    public MatProgressBar() {
         setTag("mat-progress-bar");
     }
 
     @Override
-    protected void init()
-    {
-        if (!Strings.isNullOrEmpty(mode))
-        {
+    protected void init() {
+        if (!Strings.isNullOrEmpty(mode)) {
             addAttribute("[mode]", mode);
         }
-        if ("buffer".equalsIgnoreCase(mode))
-        {
+        if ("buffer".equalsIgnoreCase(mode)) {
             addAttribute("[mode]", "'buffer'");
         }
-        if ("bufferValue".equalsIgnoreCase(bufferValue))
-        {
+        if ("bufferValue".equalsIgnoreCase(bufferValue)) {
             addAttribute("[bufferValue]", bufferValue);
         }
-        if ("value".equalsIgnoreCase(value))
-        {
+        if ("value".equalsIgnoreCase(value)) {
             addAttribute("[value]", value);
         }
-        if ("color".equalsIgnoreCase(color))
-        {
+        if ("color".equalsIgnoreCase(color)) {
             addAttribute("[color]", color);
         }
         super.init();

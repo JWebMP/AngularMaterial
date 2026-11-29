@@ -18,7 +18,6 @@ import java.util.Set;
 import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.getNgComponentReference;
 import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.getNgField;
 
-
 @NgImportReference(value = "COMMA", reference = "@angular/cdk/keycodes")
 @NgImportReference(value = "ENTER", reference = "@angular/cdk/keycodes")
 @NgImportReference(value = "MatAutocomplete", reference = "@angular/material/autocomplete")
@@ -26,9 +25,8 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
 @NgImportModule("MatAutocomplete")
 @Getter
 @Setter
-public class MatAutoComplete extends DivSimple<MatAutoComplete> implements INgComponent<MatAutoComplete>,
-        MatFormFieldChildren
-{
+public class MatAutoComplete extends DivSimple<MatAutoComplete>
+        implements INgComponent<MatAutoComplete>, MatFormFieldChildren {
     private MatOption optionTemplate = new MatOption();
     private NgFor ngFor = new NgFor();
 
@@ -36,44 +34,38 @@ public class MatAutoComplete extends DivSimple<MatAutoComplete> implements INgCo
 
     private Set<String> separatorKeyCodes = new LinkedHashSet<>(Set.of("ENTER", "COMMA"));
 
-    public MatAutoComplete()
-    {
+    public MatAutoComplete() {
         setTag("mat-autocomplete");
     }
 
-    public MatAutoComplete(String name)
-    {
+    public MatAutoComplete(String name) {
         this();
         setName(name);
     }
 
-    public MatAutoComplete(String name, INgServiceProvider<?> dataProvider)
-    {
+    public MatAutoComplete(String name, INgServiceProvider<?> dataProvider) {
         this(name);
         this.dataProvider = dataProvider;
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
+    protected void init() {
+        if (!isInitialized()) {
             ngFor.add(optionTemplate);
             ngFor.setVariableName("element")
-                    .setList(dataProvider.getAnnotation()
-                            .referenceName() + "." + dataProvider.getAnnotation()
-                            .variableName());
+                    .setList(dataProvider.getAnnotation().referenceName() + "."
+                            + dataProvider.getAnnotation().variableName());
             ngFor.setTrackBy("$index");
             add(ngFor);
 
             addAttribute("#" + getName(), "");
 
-            if (this.dataProvider != null)
-            {
+            if (this.dataProvider != null) {
                 addConfiguration(getNgComponentReference((Class<? extends IComponent<?>>) dataProvider.getClass()));
-                addConfiguration(getNgField("readonly separatorKeysCodes: number[] = " + separatorKeyCodes.toString() + ";", false, true));
+                addConfiguration(getNgField(
+                        "readonly separatorKeysCodes: number[] = " + separatorKeyCodes.toString() + ";", false, true));
 
-                ;//ngFor.setVariableName("")
+                ; // ngFor.setVariableName("")
             }
         }
         super.init();
