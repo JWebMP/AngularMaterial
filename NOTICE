@@ -1,0 +1,12 @@
+JWebMP angular-material
+Copyright (c) JWebMP contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This plugin declares the following third-party libraries as npm dependencies. They are
+downloaded by the application build and are not redistributed in this artifact; each remains
+under its own licence.
+
+  @angular/animations - MIT - https://github.com/angular/angular#readme
+  @angular/cdk - MIT - https://github.com/angular/components#readme
+  @angular/material - MIT - https://github.com/angular/components#readme
