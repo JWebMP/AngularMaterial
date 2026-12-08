@@ -25,25 +25,26 @@ import java.util.Set;
 @PluginInformation(
         pluginName = "Angular Material",
         pluginDescription = "Angular Material Web Components",
-        pluginUniqueName = "angular",
-        pluginVersion = "18.0.6",
+        pluginUniqueName = "angular-material",
+        pluginVersion = "22.3.2",
         pluginDependancyUniqueIDs = "angular-material",
         pluginCategories = "angular,material, ui",
         pluginGitUrl = "https://github.com/JWebMP/AngularMaterial",
         pluginSourceUrl = "https://material.angular.io",
         pluginWikiUrl = "https://github.com/JWebMP/AngularMaterial/wiki",
         pluginOriginalHomepage = "https://material.angular.io",
-        pluginDownloadUrl = "https://angularjs.org/",
-        pluginIconImageUrl = "https://angularjs.org/img/AngularJS-large.png",
-        pluginIconUrl = "https://angularjs.org/img/AngularJS-large.png",
+        pluginDownloadUrl = "https://www.npmjs.com/package/@angular/material",
+        pluginIconImageUrl = "",
+        pluginIconUrl = "",
         pluginLastUpdatedDate = "2024/07/03",
         pluginStatus = PluginStatus.Planned,
-        pluginGroupId = "com.jwebmp.plugins.angular.material",
+        pluginGroupId = "com.jwebmp.plugins",
         pluginArtifactId = "angular-material",
-        pluginModuleName = "com.jwebmp.core.angular.angular",
+        pluginModuleName = "com.jwebmp.plugins.angular.material",
         pluginSubtitle = "")
 @Log
-@TsDependency(value = "@angular/material", version = "^22.0.0")
+@TsDependency(value = "@angular/material", version = "22.3.2")
+@TsDependency(value = "@angular/cdk", version = "22.3.2")
 @TsDependency(value = "@angular/animations", version = "^22.0.0")
 @NgStyleSheet(value = "@angular/material/prebuilt-themes/azure-blue.css")
 // @NgBootImportReference(value = "BrowserAnimationsModule", reference = "@angular/platform-browser/animations")
