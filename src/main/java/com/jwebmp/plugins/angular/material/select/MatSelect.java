@@ -82,6 +82,13 @@ public class MatSelect<J extends MatSelect<J>>
         return (J) this;
     }
 
+    /**
+     * Sets the prompt displayed by Angular Material before an option is selected.
+     *
+     * @param placeHolder the prompt, or {@code null} to omit it from the generated template
+     * @return this select component
+     * @see <a href="https://material.angular.dev/components/select/api">Angular Material select API</a>
+     */
     @SuppressWarnings("unchecked")
     public J setPlaceHolder(String placeHolder) {
         this.placeHolder = placeHolder;
@@ -100,10 +107,35 @@ public class MatSelect<J extends MatSelect<J>>
         return (J) this;
     }
 
+    /**
+     * Sets the name used by the generated template when the select is a named Angular form control.
+     *
+     * @param name the name, or {@code null} to omit the name attribute
+     * @return this select component
+     */
     @SuppressWarnings("unchecked")
     public J setName(String name) {
         this.name = name;
         return (J) this;
+    }
+
+    /**
+     * Returns the prompt configured for the generated Material select.
+     *
+     * @return the prompt, or {@code null} if none is configured
+     */
+    public String getPlaceHolder() {
+        return placeHolder;
+    }
+
+    /**
+     * Returns the name configured for the select in the generated template.
+     *
+     * @return the control name, or {@code null} if none is configured
+     */
+    @Override
+    public String getName() {
+        return name;
     }
 
     @Override
@@ -127,7 +159,10 @@ public class MatSelect<J extends MatSelect<J>>
             addAttribute("panelWidth", panelWidth + "");
         }
         if (placeHolder != null) {
-            addAttribute("placeHolder", placeHolder + "");
+            addAttribute("placeholder", placeHolder);
+        }
+        if (name != null) {
+            addAttribute("name", name);
         }
         if (required != null) {
             addAttribute("required", required + "");
