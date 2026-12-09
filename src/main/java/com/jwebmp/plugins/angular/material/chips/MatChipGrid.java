@@ -13,6 +13,7 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.plugins.angular.material.formfield.MatFormFieldChildren;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 
 import java.util.Set;
 
@@ -20,6 +21,7 @@ import java.util.Set;
 @NgImportReference(value = "MatChipInput", reference = "@angular/material/chips")
 @Getter
 @Setter
+@Accessors(chain = true)
 @NgImportModule("MatChipGrid")
 @NgImportModule("MatChipInput")
 public class MatChipGrid extends Component<GlobalChildren, NoAttributes, GlobalFeatures, GlobalEvents<?>, MatChipGrid>

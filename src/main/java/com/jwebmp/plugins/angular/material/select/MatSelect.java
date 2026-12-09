@@ -40,42 +40,84 @@ public class MatSelect<J extends MatSelect<J>>
         setName(name);
     }
 
+    /**
+     * Sets the disable option centering.
+     *
+     * @param disableOptionCentering the disable option centering, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setDisableOptionCentering(Boolean disableOptionCentering) {
         this.disableOptionCentering = disableOptionCentering;
         return (J) this;
     }
 
+    /**
+     * Sets the disable ripple.
+     *
+     * @param disableRipple the disable ripple, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setDisableRipple(Boolean disableRipple) {
         this.disableRipple = disableRipple;
         return (J) this;
     }
 
+    /**
+     * Sets the disabled.
+     *
+     * @param disabled the disabled, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setDisabled(Boolean disabled) {
         this.disabled = disabled;
         return (J) this;
     }
 
+    /**
+     * Sets the error state matcher.
+     *
+     * @param errorStateMatcher the error state matcher, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setErrorStateMatcher(String errorStateMatcher) {
         this.errorStateMatcher = errorStateMatcher;
         return (J) this;
     }
 
+    /**
+     * Sets the hide single selection indicator.
+     *
+     * @param hideSingleSelectionIndicator the hide single selection indicator, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setHideSingleSelectionIndicator(Boolean hideSingleSelectionIndicator) {
         this.hideSingleSelectionIndicator = hideSingleSelectionIndicator;
         return (J) this;
     }
 
+    /**
+     * Sets the multiple.
+     *
+     * @param multiple the multiple, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setMultiple(Boolean multiple) {
         this.multiple = multiple;
         return (J) this;
     }
 
+    /**
+     * Sets the panel width.
+     *
+     * @param panelWidth the panel width, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setPanelWidth(String panelWidth) {
         this.panelWidth = panelWidth;
@@ -95,12 +137,24 @@ public class MatSelect<J extends MatSelect<J>>
         return (J) this;
     }
 
+    /**
+     * Sets the required.
+     *
+     * @param required the required, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setRequired(Boolean required) {
         this.required = required;
         return (J) this;
     }
 
+    /**
+     * Sets the focused.
+     *
+     * @param focused the focused, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setFocused(Boolean focused) {
         this.focused = focused;

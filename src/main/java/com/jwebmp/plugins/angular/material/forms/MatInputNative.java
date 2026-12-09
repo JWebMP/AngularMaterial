@@ -6,7 +6,7 @@ public class MatInputNative extends MatInput<MatInputNative> implements MatInput
 
     @Override
     protected void init() {
-        removeAttribute("matInput ");
+        removeAttribute("matInput");
         addAttribute("matNativeControl", "");
         super.init();
     }

@@ -63,48 +63,96 @@ public class MatTable<J extends MatTable<J>> extends Table<J> implements INgComp
         addAttribute("mat-table", "");
     }
 
+    /**
+     * Sets the data source.
+     *
+     * @param dataSource the data source, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setDataSource(String dataSource) {
         this.dataSource = dataSource;
         return (J) this;
     }
 
+    /**
+     * Sets the columns.
+     *
+     * @param columns the columns, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setColumns(List<MatTableColumn> columns) {
         this.columns = columns;
         return (J) this;
     }
 
+    /**
+     * Sets the column order.
+     *
+     * @param columnOrder the column order, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setColumnOrder(List<String> columnOrder) {
         this.columnOrder = columnOrder;
         return (J) this;
     }
 
+    /**
+     * Sets the header row.
+     *
+     * @param headerRow the header row, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setHeaderRow(MatTableHeaderRow headerRow) {
         this.headerRow = headerRow;
         return (J) this;
     }
 
+    /**
+     * Sets the table row.
+     *
+     * @param tableRow the table row, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setTableRow(MatTableRow tableRow) {
         this.tableRow = tableRow;
         return (J) this;
     }
 
+    /**
+     * Sets the paginator.
+     *
+     * @param paginator the paginator, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setPaginator(MatTablePaginator paginator) {
         this.paginator = paginator;
         return (J) this;
     }
 
+    /**
+     * Sets the sort enabled.
+     *
+     * @param sortEnabled the sort enabled
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setSortEnabled(boolean sortEnabled) {
         this.sortEnabled = sortEnabled;
         return (J) this;
     }
 
+    /**
+     * Sets the paginate enabled.
+     *
+     * @param paginateEnabled the paginate enabled
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setPaginateEnabled(boolean paginateEnabled) {
         this.paginateEnabled = paginateEnabled;
@@ -146,6 +194,9 @@ public class MatTable<J extends MatTable<J>> extends Table<J> implements INgComp
     @Override
     public List<String> constructorBody() {
         List<String> strings = INgComponent.super.constructorBody();
+        if (dataSource == null) {
+            return strings;
+        }
         strings.add("this.dataSource = new MatTableDataSource(this." + dataSource + ");");
         if (sortEnabled) {
             strings.add("""

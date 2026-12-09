@@ -4,9 +4,11 @@ import com.google.common.base.Strings;
 import com.jwebmp.core.base.html.DivSimple;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 
 @Getter
 @Setter
+@Accessors(chain = true)
 public class MatOption extends DivSimple<MatOption> implements MatSelectChildren {
     private String value;
 

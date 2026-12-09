@@ -5,12 +5,13 @@ import com.jwebmp.core.base.angular.client.annotations.references.NgImportModule
 import com.jwebmp.core.base.angular.client.annotations.references.NgImportReference;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgComponent;
 import com.jwebmp.core.base.html.DivSimple;
+import com.jwebmp.plugins.angular.material.formfield.MatFormFieldChildren;
 
 import java.util.Set;
 
 @NgImportReference(value = "MatButtonModule", reference = "@angular/material/button")
 @NgImportModule("MatButtonModule")
-public class MatButton<J extends MatButton<J>> extends DivSimple<J> implements INgComponent<J> {
+public class MatButton<J extends MatButton<J>> extends DivSimple<J> implements INgComponent<J>, MatFormFieldChildren {
     public MatButton() {
         setTag("button");
         addAttribute("mat-button", "");

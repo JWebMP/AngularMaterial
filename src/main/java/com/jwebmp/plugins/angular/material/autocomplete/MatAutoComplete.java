@@ -11,6 +11,7 @@ import com.jwebmp.plugins.angular.material.formfield.MatFormFieldChildren;
 import com.jwebmp.plugins.angular.material.select.MatOption;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -25,6 +26,7 @@ import static com.jwebmp.core.base.angular.client.services.interfaces.Annotation
 @NgImportModule("MatAutocomplete")
 @Getter
 @Setter
+@Accessors(chain = true)
 public class MatAutoComplete extends DivSimple<MatAutoComplete>
         implements INgComponent<MatAutoComplete>, MatFormFieldChildren {
     private MatOption optionTemplate = new MatOption();
@@ -51,14 +53,19 @@ public class MatAutoComplete extends DivSimple<MatAutoComplete>
     @Override
     protected void init() {
         if (!isInitialized()) {
-            ngFor.add(optionTemplate);
-            ngFor.setVariableName("element")
-                    .setList(dataProvider.getAnnotation().referenceName() + "."
-                            + dataProvider.getAnnotation().variableName());
-            ngFor.setTrackBy("$index");
-            add(ngFor);
+            // the option list can only be generated when there is a data provider to iterate
+            if (dataProvider != null) {
+                ngFor.add(optionTemplate);
+                ngFor.setVariableName("element");
+                ngFor.setTrackBy("$index");
+                ngFor.setList(dataProvider.getAnnotation().referenceName() + "."
+                        + dataProvider.getAnnotation().variableName());
+                add(ngFor);
+            }
 
-            addAttribute("#" + getName(), "");
+            if (getName() != null && !getName().isEmpty()) {
+                addAttribute("#" + getName(), "");
+            }
 
             if (this.dataProvider != null) {
                 addConfiguration(getNgComponentReference((Class<? extends IComponent<?>>) dataProvider.getClass()));

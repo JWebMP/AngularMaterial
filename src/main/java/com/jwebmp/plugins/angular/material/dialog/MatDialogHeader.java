@@ -5,9 +5,11 @@ import com.jwebmp.core.base.html.H1;
 import com.jwebmp.plugins.angular.material.MatIcon;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 
 @Getter
 @Setter
+@Accessors(chain = true)
 public class MatDialogHeader extends DivSimple<MatDialogHeader> {
     private MatIcon icon;
     private H1<?> title;

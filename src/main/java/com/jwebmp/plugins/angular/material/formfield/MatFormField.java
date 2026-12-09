@@ -77,6 +77,12 @@ public class MatFormField<J extends MatFormField<J>>
         return (J) this;
     }
 
+    /**
+     * Sets the label.
+     *
+     * @param label the label, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setLabel(MatLabel label) {
         this.label = label;
@@ -89,24 +95,48 @@ public class MatFormField<J extends MatFormField<J>>
         return (J) this;
     }
 
+    /**
+     * Sets the hint.
+     *
+     * @param hint the hint, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setHint(MatHint hint) {
         this.hint = hint;
         return (J) this;
     }
 
+    /**
+     * Sets the outline.
+     *
+     * @param outline the outline
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setOutline(boolean outline) {
         this.outline = outline;
         return (J) this;
     }
 
+    /**
+     * Sets the input.
+     *
+     * @param input the input, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setInput(MatInputType input) {
         this.input = input;
         return (J) this;
     }
 
+    /**
+     * Sets the suffixes.
+     *
+     * @param suffixes the suffixes, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setSuffixes(List<MatFormFieldChildren> suffixes) {
         this.suffixes = suffixes;

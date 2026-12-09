@@ -11,11 +11,13 @@ import com.jwebmp.core.base.html.interfaces.events.GlobalEvents;
 import com.jwebmp.plugins.angular.material.accordion.interfaces.MatAccordionChildren;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 
 import java.util.Set;
 
 @Getter
 @Setter
+@Accessors(chain = true)
 @NgImportReference(value = "MatAccordion", reference = "@angular/material/expansion")
 @NgImportReference(value = "viewChild", reference = "@angular/core")
 @NgField("accordion = viewChild.required(MatAccordion)")

@@ -35,48 +35,96 @@ public class MatCheckbox<J extends MatCheckbox<J>> extends DivSimple<J>
         return (J) this;
     }
 
+    /**
+     * Sets the checked.
+     *
+     * @param checked the checked, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setChecked(Boolean checked) {
         this.checked = checked;
         return (J) this;
     }
 
+    /**
+     * Sets the color.
+     *
+     * @param color the color, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setColor(String color) {
         this.color = color;
         return (J) this;
     }
 
+    /**
+     * Sets the disable ripple.
+     *
+     * @param disableRipple the disable ripple, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setDisableRipple(Boolean disableRipple) {
         this.disableRipple = disableRipple;
         return (J) this;
     }
 
+    /**
+     * Sets the indeterminate.
+     *
+     * @param indeterminate the indeterminate, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setIndeterminate(Boolean indeterminate) {
         this.indeterminate = indeterminate;
         return (J) this;
     }
 
+    /**
+     * Sets the label position.
+     *
+     * @param labelPosition the label position, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setLabelPosition(MatCheckboxLabelPosition labelPosition) {
         this.labelPosition = labelPosition;
         return (J) this;
     }
 
+    /**
+     * Sets the name.
+     *
+     * @param name the name, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setName(String name) {
         this.name = name;
         return (J) this;
     }
 
+    /**
+     * Sets the required.
+     *
+     * @param required the required, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setRequired(Boolean required) {
         this.required = required;
         return (J) this;
     }
 
+    /**
+     * Sets the value.
+     *
+     * @param value the value, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setValue(String value) {
         this.value = value;

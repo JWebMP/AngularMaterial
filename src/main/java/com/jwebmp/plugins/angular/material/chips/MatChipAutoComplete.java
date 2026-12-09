@@ -16,6 +16,15 @@ import java.util.Set;
 
 import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.getNgField;
 
+/**
+ * A form field combining a chip grid, a text input and an autocomplete panel.
+ * <p>
+ * Known limitation: the generated {@code add}, {@code chosen} and {@code filtered} TypeScript members still refer to
+ * application specific members ({@code staffList}, {@code staffTimesheetCreateData}) and therefore only compile in an
+ * application that provides them. It is not yet a general purpose component.
+ *
+ * @param <J> the self type, for fluent chaining
+ */
 @Getter
 @NgImportReference(value = "MatAutocompleteTrigger", reference = "@angular/material/autocomplete")
 @NgImportReference(value = "MatChipInputEvent", reference = "@angular/material/chips")

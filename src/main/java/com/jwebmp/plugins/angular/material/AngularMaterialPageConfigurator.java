@@ -4,7 +4,6 @@ import com.jwebmp.core.Page;
 import com.jwebmp.core.base.angular.client.annotations.angularconfig.NgStyleSheet;
 import com.jwebmp.core.base.angular.client.annotations.typescript.TsDependency;
 import com.jwebmp.core.base.angular.services.compiler.TypeScriptCompiler;
-import com.jwebmp.core.base.html.Link;
 import com.jwebmp.core.plugins.PluginInformation;
 import com.jwebmp.core.plugins.PluginStatus;
 import com.jwebmp.core.services.IPage;
@@ -36,8 +35,8 @@ import java.util.Set;
         pluginDownloadUrl = "https://www.npmjs.com/package/@angular/material",
         pluginIconImageUrl = "",
         pluginIconUrl = "",
-        pluginLastUpdatedDate = "2024/07/03",
-        pluginStatus = PluginStatus.Planned,
+        pluginLastUpdatedDate = "2026/12/09",
+        pluginStatus = PluginStatus.Released,
         pluginGroupId = "com.jwebmp.plugins",
         pluginArtifactId = "angular-material",
         pluginModuleName = "com.jwebmp.plugins.angular.material",
@@ -46,7 +45,13 @@ import java.util.Set;
 @TsDependency(value = "@angular/material", version = "22.3.2")
 @TsDependency(value = "@angular/cdk", version = "22.3.2")
 @TsDependency(value = "@angular/animations", version = "^22.0.0")
+@TsDependency(value = "@fontsource/roboto", version = "^5.3.1")
+@TsDependency(value = "material-icons", version = "^1.13.14")
 @NgStyleSheet(value = "@angular/material/prebuilt-themes/azure-blue.css")
+@NgStyleSheet(value = "@fontsource/roboto/300.css")
+@NgStyleSheet(value = "@fontsource/roboto/400.css")
+@NgStyleSheet(value = "@fontsource/roboto/500.css")
+@NgStyleSheet(value = "material-icons/iconfont/material-icons.css")
 // @NgBootImportReference(value = "BrowserAnimationsModule", reference = "@angular/platform-browser/animations")
 // @NgBootModuleImport("BrowserAnimationsModule")
 public class AngularMaterialPageConfigurator implements IPageConfigurator<AngularMaterialPageConfigurator> {
@@ -109,19 +114,16 @@ public class AngularMaterialPageConfigurator implements IPageConfigurator<Angula
         AngularMaterialPageConfigurator.required = required;
     }
 
+    /**
+     * Returns the page unchanged. The Roboto and Material Icons fonts are contributed to the Angular build as npm
+     * packages through {@link NgStyleSheet}, so nothing is linked from a font CDN.
+     *
+     * @param page the page being configured
+     * @return the same page
+     */
     @NotNull
     @Override
     public IPage<?> configure(IPage<?> page) {
-        ((Page) page)
-                .getHead()
-                .add(new Link<>("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap")
-                        .setTag("link")
-                        .addAttribute("rel", "stylesheet"));
-        ((Page) page)
-                .getHead()
-                .add(new Link<>("https://fonts.googleapis.com/icon?family=Material+Icons")
-                        .setTag("link")
-                        .addAttribute("rel", "stylesheet"));
         return page;
     }
 

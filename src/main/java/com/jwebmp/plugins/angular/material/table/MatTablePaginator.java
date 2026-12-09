@@ -25,12 +25,24 @@ public class MatTablePaginator<J extends MatTablePaginator<J>> extends DivSimple
         setTag("mat-paginator");
     }
 
+    /**
+     * Sets the page size options.
+     *
+     * @param pageSizeOptions the page size options, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setPageSizeOptions(List<Integer> pageSizeOptions) {
         this.pageSizeOptions = pageSizeOptions;
         return (J) this;
     }
 
+    /**
+     * Sets the show first last buttons.
+     *
+     * @param showFirstLastButtons the show first last buttons, or null to leave it unset
+     * @return this instance
+     */
     @SuppressWarnings("unchecked")
     public J setShowFirstLastButtons(Boolean showFirstLastButtons) {
         this.showFirstLastButtons = showFirstLastButtons;
@@ -48,7 +60,7 @@ public class MatTablePaginator<J extends MatTablePaginator<J>> extends DivSimple
                 throw new RuntimeException(e);
             }
         }
-        if (showFirstLastButtons != null) {
+        if (Boolean.TRUE.equals(showFirstLastButtons)) {
             addAttribute("showFirstLastButtons", "");
         }
         super.init();

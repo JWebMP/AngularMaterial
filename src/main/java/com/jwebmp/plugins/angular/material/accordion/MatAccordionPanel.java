@@ -11,11 +11,13 @@ import com.jwebmp.plugins.angular.material.accordion.interfaces.MatAccordionChil
 import com.jwebmp.plugins.angular.material.accordion.interfaces.MatAccordionPanelChildren;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.experimental.Accessors;
 
 import java.util.Set;
 
 @Getter
 @Setter
+@Accessors(chain = true)
 @NgImportReference(value = "MatExpansionModule", reference = "@angular/material/expansion")
 @NgImportModule("MatExpansionModule")
 public class MatAccordionPanel
@@ -34,13 +36,14 @@ public class MatAccordionPanel
 
     @Override
     protected void init() {
-        if (disabled != null) {
+        // these are boolean attributes: their presence means true, so false has to omit them
+        if (Boolean.TRUE.equals(disabled)) {
             addAttribute("disabled", "");
         }
-        if (expanded != null) {
+        if (Boolean.TRUE.equals(expanded) || (expanded == null && expansionState == MatAccordionExpansionState.expanded)) {
             addAttribute("expanded", "");
         }
-        if (hideToggle != null) {
+        if (Boolean.TRUE.equals(hideToggle)) {
             addAttribute("hideToggle", "");
         }
         if (togglePosition != null) {

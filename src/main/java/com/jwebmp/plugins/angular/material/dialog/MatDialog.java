@@ -11,7 +11,6 @@ import com.jwebmp.core.base.html.DivSimple;
 import com.jwebmp.core.base.html.H1;
 import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
 import lombok.Getter;
-import lombok.Setter;
 
 import java.util.List;
 import java.util.Set;
@@ -19,7 +18,6 @@ import java.util.Set;
 import static com.jwebmp.core.base.angular.client.services.interfaces.AnnotationUtils.getTsFilename;
 
 @Getter
-@Setter
 @NgConstructorParameter("public dialogRef: MatDialogRef<any>")
 @NgConstructorParameter("@Inject(MAT_DIALOG_DATA) public data: any")
 @NgConstructorParameter(value = "public dialog:MatDialog", onParent = true)
@@ -84,6 +82,54 @@ public class MatDialog<J extends MatDialog<J>> extends DivSimple<J> implements I
         return footer;
     }
 
+    /**
+     * Sets the title heading, rendered with the {@code mat-dialog-title} directive.
+     *
+     * @param title the heading, or null to use none
+     * @return this dialog
+     */
+    @SuppressWarnings("unchecked")
+    public J setTitle(H1<?> title) {
+        this.title = title;
+        return (J) this;
+    }
+
+    /**
+     * Sets the header section rendered after the title.
+     *
+     * @param header the header, or null to use none
+     * @return this dialog
+     */
+    @SuppressWarnings("unchecked")
+    public J setHeader(MatDialogHeader header) {
+        this.header = header;
+        return (J) this;
+    }
+
+    /**
+     * Sets the content section, rendered with the {@code mat-dialog-content} directive.
+     *
+     * @param content the content, or null to use none
+     * @return this dialog
+     */
+    @SuppressWarnings("unchecked")
+    public J setContent(MatDialogContent content) {
+        this.content = content;
+        return (J) this;
+    }
+
+    /**
+     * Sets the actions section, rendered with the {@code mat-dialog-actions} directive.
+     *
+     * @param footer the actions, or null to use none
+     * @return this dialog
+     */
+    @SuppressWarnings("unchecked")
+    public J setFooter(MatDialogActions footer) {
+        this.footer = footer;
+        return (J) this;
+    }
+
     public H1<?> getTitle() {
         if (title == null) {
             title = new H1<>();
@@ -116,26 +162,17 @@ public class MatDialog<J extends MatDialog<J>> extends DivSimple<J> implements I
             String dataBinding,
             String performWithResult) {
 
-        String format = null;
-        if (Strings.isNullOrEmpty(assignResultString)) {
-            format = String.format(
-                    openMethodString,
-                    getTsFilename(getClass()),
-                    width,
-                    height,
-                    Strings.isNullOrEmpty(dataBinding) ? "{}" : dataBinding,
-                    "");
-            component.addConfiguration(AnnotationUtils.getNgMethod(format, false, true));
-        } else {
-            String assign = String.format(assignResultString, performWithResult);
-            format = String.format(
-                    openMethodString,
-                    getTsFilename(getClass()),
-                    width,
-                    height,
-                    Strings.isNullOrEmpty(dataBinding) ? "{}" : dataBinding,
-                    assign);
-        }
+        // without a result handler the method only opens the dialog
+        String assign = Strings.isNullOrEmpty(performWithResult)
+                ? ""
+                : String.format(assignResultString, performWithResult);
+        String format = String.format(
+                openMethodString,
+                getTsFilename(getClass()),
+                width,
+                height,
+                Strings.isNullOrEmpty(dataBinding) ? "{}" : dataBinding,
+                assign);
         if (component != null) {
             component.addConfiguration(
                     AnnotationUtils.getNgImportReference("MatDialogModule", "@angular/material/dialog"));

@@ -10,3 +10,5 @@ under its own licence.
   @angular/animations - MIT - https://github.com/angular/angular#readme
   @angular/cdk - MIT - https://github.com/angular/components#readme
   @angular/material - MIT - https://github.com/angular/components#readme
+  @fontsource/roboto - OFL-1.1 - https://fontsource.org/fonts/roboto
+  material-icons - Apache-2.0 - https://github.com/marella/material-icons

@@ -21,7 +21,7 @@
 
     <packaging>jar</packaging>
     <name>JWebMP Angular Material</name>
-    <description>Generates Angular Material templates, imports and component bindings from typed JWebMP components.</description>
+    <description>JWebMP wrapper for Angular Material 22 (@angular/material and @angular/cdk, MIT): typed components for buttons, icons, progress bars, accordions, form fields, selects, checkboxes, tables, dialogs and chips that render Material templates, imports and prebuilt theme and font stylesheets from npm.</description>
     <url>https://github.com/JWebMP/AngularMaterial</url>
 
     <properties>
